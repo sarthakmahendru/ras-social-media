@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAS Social Media - Connect & Share</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --hover: #f1f5f9;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 300px 1fr 320px;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--text-primary);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-item:hover {
+      background: var(--hover);
+      transform: translateX(5px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .create-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .create-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Feed */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .post {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .post-author:hover {
+      opacity: 0.8;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    .author-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .author-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .post-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .post-content {
+      margin: 15px 0;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .post-image {
+      width: 100%;
+      border-radius: 10px;
+      margin: 15px 0;
+      max-height: 400px;
+      object-fit: cover;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .post-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: none;
+      background: none;
+    }
+
+    .post-action:hover {
+      color: var(--primary);
+      background: var(--hover);
+    }
+
+    .post-action.liked {
+      color: var(--secondary);
+    }
+
+    /* Comments */
+    .comments-section {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comment {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .comment-body {
+      flex: 1;
+      background: var(--bg-secondary);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .comment-author {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .comment-text {
+      font-size: 13px;
+    }
+
+    .comment-input {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comment-input input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .comment-input input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .comment-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .comment-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Right Sidebar */
+    .right-sidebar {
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+    }
+
+    .search {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--bg-primary);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .search:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .section {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .user-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .user-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .user-info:hover {
+      opacity: 0.8;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .user-handle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .follow-btn {
+      padding: 6px 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .follow-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .follow-btn.following {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .trend-item {
+      padding: 12px 0;
+      cursor: pointer;
+      border-radius: 8px;
+      padding-left: 8px;
+      transition: all 0.2s;
+    }
+
+    .trend-item:hover {
+      background: var(--hover);
+    }
+
+    .trend-tag {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .trend-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-primary);
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group textarea,
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .form-group textarea:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr 320px;
+      }
+      .sidebar { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .right-sidebar { display: none; }
+    }
+
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+
+    .empty i {
+      font-size: 64px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fas fa-fire"></i> RAS
+      </div>
+      <nav class="nav-items">
+        <div class="nav-item active" onclick="showHome()">
+          <i class="fas fa-home"></i> Home
+        </div>
+        <div class="nav-item" onclick="showExplore()">
+          <i class="fas fa-compass"></i> Explore
+        </div>
+        <div class="nav-item" onclick="showNotifications()">
+          <i class="fas fa-bell"></i> Notifications
+        </div>
+        <div class="nav-item" onclick="showProfile()">
+          <i class="fas fa-user"></i> Profile
+        </div>
+        <div class="nav-item" onclick="showMessages()">
+          <i class="fas fa-envelope"></i> Messages
+        </div>
+      </nav>
+      <button class="create-btn" onclick="openCreatePost()">
+        <i class="fas fa-pen"></i> Create Post
+      </button>
+    </aside>
+
+    <!-- Feed -->
+    <main class="feed" id="feed">
+      <div class="empty">
+        <i class="fas fa-spinner fa-spin"></i><br>Loading posts...
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <input type="text" class="search" placeholder="Search users...">
+
+      <div class="section">
+        <div class="section-title">Suggested Users</div>
+        <div id="suggestions"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Trending</div>
+        <div id="trending"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Create Post Modal -->
+  <div class="modal" id="createModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Create Post</span>
+        <button class="modal-close" onclick="closeModal('createModal')">✕</button>
+      </div>
+      <form onsubmit="handleCreatePost(event)">
+        <div class="form-group">
+          <label>What's on your mind?</label>
+          <textarea id="postContent" placeholder="Share your thoughts..." rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image URL (optional)</label>
+          <input type="url" id="postImage" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('createModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    const currentUserId = '1';
+
+    async function loadPosts() {
+      try {
+        const response = await fetch(`${API_BASE}/posts`);
+        const posts = await response.json();
+        renderPosts(posts);
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('feed').innerHTML = '<div class="empty"><i class="fas fa-wifi-off"></i><br>Backend not connected. Start server first!</div>';
+      }
+    }
+
+    function renderPosts(posts) {
+      if (posts.length === 0) {
+        document.getElementById('feed').innerHTML = '<div class="empty"><i class="fas fa-inbox"></i><br>No posts yet</div>';
+        return;
+      }
+
+      document.getElementById('feed').innerHTML = posts.map(post => `
+        <div class="post">
+          <div class="post-header">
+            <div class="post-author">
+              <img src="${post.user.avatar}" class="avatar">
+              <div class="author-info">
+                <h3>${post.user.displayName}</h3>
+                <p>@${post.user.username}</p>
+              </div>
+            </div>
+            <div class="post-time">${formatTime(post.createdAt)}</div>
+          </div>
+          
+          <div class="post-content">${post.content}</div>
+          ${post.image ? `<img src="${post.image}" class="post-image">` : ''}
+          
+          <div class="post-actions">
+            <button class="post-action" onclick="toggleLike('${post.id}', this)">
+              <i class="far fa-heart"></i> ${post.likes.length}
+            </button>
+            <button class="post-action">
+              <i class="far fa-comment"></i> ${post.comments.length}
+            </button>
+            <button class="post-action">
+              <i class="far fa-share-square"></i> Share
+            </button>
+          </div>
+
+          <div class="comments-section">
+            ${post.comments.map(c => `
+              <div class="comment">
+                <img src="https://i.pravatar.cc/150?img=5" class="comment-avatar">
+                <div class="comment-body">
+                  <div class="comment-author">User</div>
+                  <div class="comment-text">${c.text}</div>
+                </div>
+              </div>
+            `).join('')}
+            
+            <div class="comment-input">
+              <input type="text" placeholder="Add comment..." class="comment-text" data-post-id="${post.id}">
+              <button class="comment-submit" onclick="submitComment('${post.id}')">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function formatTime(date) {
+      const d = new Date(date);
+      const now = new Date();
+      const seconds = Math.floor((now - d) / 1000);
+      if (seconds < 60) return 'now';
+      if (seconds < 3600) return `${Math.floor(seconds / 60)}m`;
+      if (seconds < 86400) return `${Math.floor(seconds / 3600)}h`;
+      return d.toLocaleDateString();
+    }
+
+    async function toggleLike(postId, btn) {
+      try {
+        const response = await fetch(`${API_BASE}/posts/${postId}/like`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: currentUserId })
+        });
+        if (response.ok) {
+          btn.classList.toggle('liked');
+          loadPosts();
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    async function submitComment(postId) {
+      const input = document.querySelector(`[data-post-id="${postId}"]`);
+      const text = input.value.trim();
+      if (!text) return;
+      
+      try {
+        const response = await fetch(`${API_BASE}/posts/${postId}/comment`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: currentUserId, text })
+        });
+        if (response.ok) {
+          input.value = '';
+          loadPosts();
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    async function loadSuggestions() {
+      try {
+        const response = await fetch(`${API_BASE}/users/${currentUserId}/suggested`);
+        const users = await response.json();
+        document.getElementById('suggestions').innerHTML = users.map(u => `
+          <div class="user-item">
+            <div class="user-info">
+              <img src="${u.avatar}" class="user-avatar">
+              <div class="user-details">
+                <div class="user-name">${u.displayName}</div>
+                <div class="user-handle">@${u.username}</div>
+              </div>
+            </div>
+            <button class="follow-btn" onclick="followUser('${u.id}', this)">Follow</button>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    async function loadTrending() {
+      try {
+        const response = await fetch(`${API_BASE}/trending`);
+        const trends = await response.json();
+        document.getElementById('trending').innerHTML = trends.map(t => `
+          <div class="trend-item">
+            <div class="trend-tag">${t.hashtag}</div>
+            <div class="trend-count">${t.count.toLocaleString()} posts</div>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    async function followUser(userId, btn) {
+      try {
+        const response = await fetch(`${API_BASE}/users/${userId}/follow`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentUserId })
+        });
+        if (response.ok) {
+          btn.textContent = btn.textContent === 'Follow' ? 'Following' : 'Follow';
+          btn.classList.toggle('following');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    async function handleCreatePost(e) {
+      e.preventDefault();
+      const content = document.getElementById('postContent').value;
+      const image = document.getElementById('postImage').value || null;
+      
+      try {
+        const response = await fetch(`${API_BASE}/posts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: currentUserId, content, image })
+        });
+        if (response.ok) {
+          closeModal('createModal');
+          document.getElementById('postContent').value = '';
+          document.getElementById('postImage').value = '';
+          loadPosts();
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to create post!');
+      }
+    }
+
+    function openCreatePost() {
+      document.getElementById('createModal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function showHome() { document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active')); event.target.closest('.nav-item').classList.add('active'); }
+    function showExplore() { showHome(); }
+    function showNotifications() { showHome(); }
+    function showProfile() { showHome(); }
+    function showMessages() { showHome(); }
+
+    // Initialize
+    loadPosts();
+    loadSuggestions();
+    loadTrending();
+    setInterval(loadPosts, 30000);
+
+    // Close modal on background click
+    document.getElementById('createModal').addEventListener('click', (e) => {
+      if (e.target.id === 'createModal') closeModal('createModal');
+    });
+  </script>
+</body>
+</html>
