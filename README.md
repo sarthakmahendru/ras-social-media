@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚀 RAS Social Media - Quick Start Guide
 
 Complete social media platform with HTML, CSS, JavaScript frontend and Node.js backend!
@@ -182,3 +183,6 @@ You can login as any of these users (change `currentUserId` in frontend):
 Your RAS Social Media app is complete and ready to use!
 
 Enjoy! 🚀
+=======
+# ras-social-media
+>>>>>>> f693a1186a08eddc37708f876f24265da3bc595b
